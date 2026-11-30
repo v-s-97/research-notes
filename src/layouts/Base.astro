@@ -1,0 +1,46 @@
+---
+import '../styles/global.css';
+const {title = 'Progetti', description = 'Progetti di ricerca su modelli linguistici e società.', lang = 'it'} = Astro.props;
+const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
+const isHome = Astro.url.pathname.replace(/\/+$/, '') === base.replace(/\/+$/, '');
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+  <meta name="text-scale" content="scale" />
+  <meta name="description" content={description} />
+  <meta property="og:site_name" content="Research Notes" />
+  <meta name="theme-color" content="#fff8ed" />
+  <title>{title}</title>
+  <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+</head>
+<body>
+  <a class="skip" href="#contenuto">{lang === 'en' ? 'Skip to content' : 'Vai al contenuto'}</a>
+  <header class="site-header simple-header">
+    <a class="site-name" href={base}>Research Notes</a>
+    <nav aria-label={lang === 'en' ? 'Main navigation' : 'Navigazione principale'}><a href={base} aria-current={isHome ? 'page' : undefined}>{lang === 'en' ? 'Research' : 'Ricerca'}</a></nav>
+  </header>
+  <main id="contenuto" tabindex="-1"><slot /></main>
+  <footer class="simple-footer">
+    <div class="shell simple-footer-inner">
+      <a href={base}>Research Notes</a>
+    </div>
+  </footer>
+</body>
+</html>
+<style>
+  :global(body) { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+  :global(main#contenuto) { flex: 1 0 auto; min-width: 0; }
+  .simple-header { justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-bottom: 1px solid var(--rule); margin-block: 0; flex-shrink: 0; }
+  .site-name { font-size: 1.125rem; font-weight: 600; }
+  .simple-header nav a:last-child { display: inline-block; }
+  .simple-footer { flex-shrink: 0; }
+  .simple-header nav a { display: inline-block; font-size: 1.125rem; font-weight: 600; }
+  .simple-header nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: .3em; }
+  .simple-footer-inner { padding-block: 2.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem; font-size: 1rem; }
+  .simple-footer-inner a { text-decoration: underline; text-underline-offset: .2em; }
+</style>

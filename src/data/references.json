@@ -1,0 +1,114 @@
+[
+  {
+    "text": "Migliarini, M., Ercevik, B., Olowe, O., Fatima, S., Zhao, S., Le, M. A., Sharma, V., & Panda, A. (2026). @GrokSet: Multi-party Human-LLM Interactions in Social Media. arXiv preprint.",
+    "url": "https://arxiv.org/abs/2602.21236"
+  },
+  {
+    "text": "Zhao, W., Ren, X., Hessel, J., Cardie, C., Choi, Y., & Deng, Y. (2024). WildChat: 1M ChatGPT Interaction Logs in the Wild. ICLR.",
+    "url": "https://arxiv.org/abs/2405.01470"
+  },
+  {
+    "text": "Touvron, H., et al. (2023). Llama 2: Open Foundation and Fine-Tuned Chat Models. arXiv preprint.",
+    "url": "https://arxiv.org/abs/2307.09288"
+  },
+  {
+    "text": "Allen Institute for AI (AI2). WildLlama-7b-user-assistant. Hugging Face Model Card.",
+    "url": "https://huggingface.co/allenai/WildLlama-7b-user-assistant"
+  },
+  {
+    "text": "Zheng, L., et al. (2023). Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. NeurIPS.",
+    "url": "https://arxiv.org/abs/2306.05685"
+  },
+  {
+    "text": "Souly, A., et al. (2024). A StrongREJECT for Empty Jailbreaks. NeurIPS.",
+    "url": "https://arxiv.org/abs/2402.10260"
+  },
+  {
+    "text": "Pan, A., et al. (2023). Do the Rewards Justify the Means? Measuring Trade-Offs Between Rewards and Ethical Behavior in the Machiavelli Benchmark. ICML.",
+    "url": "https://proceedings.mlr.press/v202/pan23a.html"
+  },
+  {
+    "text": "Grice, H. P. (1975). Logic and Conversation. In Syntax and Semantics, Volume 3: Speech Acts, pp. 41–58. Academic Press.",
+    "url": "https://doi.org/10.1163/9789004368811_003"
+  },
+  {
+    "text": "Premack, D., & Woodruff, G. (1978). Does the Chimpanzee Have a Theory of Mind? Behavioral and Brain Sciences, 1(4), 515–526.",
+    "url": "https://doi.org/10.1017/S0140525X00076512"
+  },
+  {
+    "text": "Hu, J., Floyd, S., Jouravlev, O., Fedorenko, E., & Gibson, E. (2023). A Fine-Grained Comparison of Pragmatic Language Understanding in Humans and Language Models. ACL.",
+    "url": "https://aclanthology.org/2023.acl-long.230/"
+  },
+  {
+    "text": "Shapira, N., et al. (2024). Clever Hans or Neural Theory of Mind? Stress Testing Social Reasoning in Large Language Models. EACL.",
+    "url": "https://aclanthology.org/2024.eacl-long.138/"
+  },
+  {
+    "text": "Zhang, Y., Zou, C., Lian, Z., Tiwari, P., & Qin, J. (2024). SarcasmBench: Towards Evaluating Large Language Models on Sarcasm Understanding. arXiv preprint.",
+    "url": "https://arxiv.org/abs/2408.11319"
+  },
+  {
+    "text": "Abu Farha, I., et al. (2022). SemEval-2022 Task 6: iSarcasmEval, Intended Sarcasm Detection in English and Arabic. SemEval.",
+    "url": "https://aclanthology.org/2022.semeval-1.111/"
+  },
+  {
+    "text": "Van Hee, C., Lefever, E., & Hoste, V. (2018). SemEval-2018 Task 3: Irony Detection in English Tweets. SemEval.",
+    "url": "https://aclanthology.org/S18-1005/"
+  },
+  {
+    "text": "Khodak, M., Saunshi, N., & Vodrahalli, K. (2018). A Large Self-Annotated Corpus for Sarcasm. LREC.",
+    "url": "https://aclanthology.org/L18-1102/"
+  },
+  {
+    "text": "Walker, M. A., et al. (2012). A Corpus for Research on Deliberation and Debate. LREC.",
+    "url": "https://aclanthology.org/L12-1643/"
+  },
+  {
+    "text": "Riloff, E., et al. (2013). Sarcasm as Contrast between a Positive Sentiment and Negative Situation. EMNLP.",
+    "url": "https://aclanthology.org/D13-1066/"
+  },
+  {
+    "text": "Liu, Y., Pretty, E. J., Huang, J., & Sugawara, S. (2025). TactfulToM: Do LLMs Have the Theory of Mind Ability to Understand White Lies? EMNLP.",
+    "url": "https://aclanthology.org/2025.emnlp-main.1272/"
+  },
+  {
+    "text": "Yerukola, A., Vaduguru, S., Fried, D., & Sap, M. (2024). Is the Pope Catholic? Yes, the Pope Is Catholic. Generative Evaluation of Non-Literal Intent Resolution in LLMs. ACL.",
+    "url": "https://aclanthology.org/2024.acl-short.26/"
+  },
+  {
+    "text": "Holbrook, J. (2026). Theory of Mind Benchmark Suite. GitHub repository.",
+    "url": "https://github.com/jessholbrook/tom-benchmark"
+  },
+  {
+    "text": "Xu, H., Zhao, R., Zhu, L., Du, J., & He, Y. (2024). OpenToM: A Comprehensive Benchmark for Evaluating Theory-of-Mind Reasoning Capabilities of Large Language Models. ACL.",
+    "url": "https://aclanthology.org/2024.acl-long.466/"
+  },
+  {
+    "text": "Chun, J., et al. (2026). CEI: A Benchmark for Evaluating Pragmatic Reasoning in Language Models. arXiv preprint.",
+    "url": "https://arxiv.org/abs/2603.09993"
+  },
+  {
+    "text": "Mou, X., et al. (2025). AgentSense: Benchmarking Social Intelligence of Language Agents through Interactive Scenarios. NAACL.",
+    "url": "https://aclanthology.org/2025.naacl-long.257/"
+  },
+  {
+    "text": "Arai, H. J., & Ren, X. (2026). DRInQ: Evaluating Conversational Implicature with Controlled Context Variation. ACL.",
+    "url": "https://aclanthology.org/2026.acl-long.1597/"
+  },
+  {
+    "text": "Li, H., Zhu, S.-C., & Zheng, Z. (2023). DiPlomat: A Dialogue Dataset for Situated Pragmatic Reasoning. NeurIPS.",
+    "url": "https://diplomat-dataset.github.io/"
+  },
+  {
+    "text": "Yadav, N., Achananuparp, P., Jiang, J., & Lim, E.-P. (2026). DialToM: A Theory of Mind Benchmark for Forecasting State-Driven Dialogue Trajectories. EMNLP.",
+    "url": "https://aclanthology.org/2026.emnlp-main.1779/"
+  },
+  {
+    "text": "Efron, B. (1979). Bootstrap Methods: Another Look at the Jackknife. The Annals of Statistics, 7(1), 1–26.",
+    "url": "https://doi.org/10.1214/aos/1176344552"
+  },
+  {
+    "text": "Holm, S. (1979). A Simple Sequentially Rejective Multiple Test Procedure. Scandinavian Journal of Statistics, 6(2), 65–70.",
+    "url": "https://www.jstor.org/stable/4615733"
+  }
+]

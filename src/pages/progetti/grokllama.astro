@@ -1,0 +1,595 @@
+---
+import Base from '../../layouts/Base.astro';
+import Citation from '../../components/Citation.astro';
+import References from '../../components/References.astro';
+import BenchmarkBars from '../../components/BenchmarkBars.astro';
+import TactfulForest from '../../components/TactfulForest.astro';
+import '../../styles/chapter02.css';
+import results from '../../../public/data/results.json';
+import categories from '../../data/mt-categories.json';
+import sarcasmRuns from '../../../public/data/sarcasm-runs.json';
+import socialScores from '../../../public/data/social-scores.json';
+import socialCampaign from '../../../public/data/social-campaign.json';
+import tactfulDetail from '../../../public/data/tactful-detail.json';
+import { socialTasks, socialFamilies } from '../../data/social-tasks.mjs';
+const models = [
+  {key: 'GrokLlama', label: 'GrokLlama'},
+  {key: 'WildLlama', label: 'WildLlama'},
+  {key: 'Llama2', label: 'Llama 2'},
+];
+const sarcasmModels = [
+  {key: 'GrokLlama', label: 'GrokLlama', color: 'GrokLlama'},
+  {key: 'WildLlama', label: 'WildLlama', color: 'WildLlama'},
+  {key: 'Llama2-chat', label: 'Llama 2 Chat', color: 'Llama2'},
+  {key: 'Llama2-base', label: 'Llama 2 Base', color: 'Llama2-base'},
+];
+const familyReferences = {'TactfulToM':18, GIR:19, 'ToM suite':20, OpenToM:21, CEI:22, AgentSense:23, DRInQ:24, DiPlomat:25, DialToM:26};
+const sarcasmReferences = {isarcasm_eval:13, semeval2018_irony:14, sarc2_polbal:15, iac_sarcasm:16, riloff_sarcasm:17};
+const sarcasmDatasets = [
+  {key: 'isarcasm_eval', label: 'iSarcasmEval'},
+  {key: 'semeval2018_irony', label: 'SemEval 2018'},
+  {key: 'sarc2_polbal', label: 'SARC2.0'},
+  {key: 'iac_sarcasm', label: 'IAC-V1'},
+  {key: 'riloff_sarcasm', label: 'Riloff'},
+].map(dataset => ({...dataset, n: sarcasmRuns.find(row => row.task === dataset.key).n}));
+const isarcasmZero = model => sarcasmRuns.find(row => row.task === 'isarcasm_eval' && row.model === model && row.shots === 0);
+const sarcasmDistribution = [
+  {label: 'GrokLlama', rate: isarcasmZero('GrokLlama').predicted_positive_rate},
+  {label: 'Llama 2 Chat', rate: isarcasmZero('Llama2-chat').predicted_positive_rate},
+  {label: 'Ground truth labels', rate: isarcasmZero('GrokLlama').positive_prevalence},
+];
+const socialBars = (benchmark, metric, judge) => sarcasmModels.map(model => {
+  const score = socialScores.find(row => row.benchmark === benchmark && row.metric === metric && row.judge === judge && row.model === model.key);
+  if (!score) throw new Error(`Missing social score: ${benchmark}/${metric}/${judge}/${model.key}`);
+  return {model: model.color, label: model.label, value: score.value_0_100};
+});
+const socialCount = benchmark => {
+  const row = socialScores.find(item => item.benchmark === benchmark);
+  if (!row) throw new Error(`Missing social task: ${benchmark}`);
+  const count = row.n.toLocaleString('en-US', {useGrouping: 'always'});
+  if (row.unit === 'model-item pair') return `${count} questions per model, before reordering the options.`;
+  if (row.unit === 'episode') return `${count} episodes per model, including repetitions.`;
+  return `${count} responses per model, including repetitions.`;
+};
+const tactfulKeys = {'GrokLlama':'grokllama','WildLlama':'wildllama','Llama2-chat':'llama2_chat','Llama2-base':'llama2_base'};
+const tactfulTypeBars = (type, judge) => sarcasmModels.map(model => {
+  const row = tactfulDetail.lie_types.find(x => x.type === type && x.judge === judge && x.seed === 'all' && x.model === tactfulKeys[model.key]);
+  if (!row) throw new Error(`Missing lie type ${type}/${judge}/${model.key}`);
+  return {model:model.color,label:model.label,value:row.mean_0_1 * 100};
+});
+const tactfulCell = (model, gemma, qwen) => {
+  const cell = tactfulDetail.joint_judgments.find(x => x.model === tactfulKeys[model] && x.gemma === gemma && x.qwen === qwen);
+  if (!cell) throw new Error(`Missing joint judgement ${model}/${gemma}/${qwen}`);
+  return cell;
+};
+const tactfulQuality = model => {
+  const row = tactfulDetail.quality.find(x => x.model === model);
+  if (!row) throw new Error(`Missing agreement ${model}`);
+  return row;
+};
+const fmtOne = value => value.toLocaleString('en-US', {minimumFractionDigits:1,maximumFractionDigits:1});
+const fmtJudge = value => value.toLocaleString('en-US', {maximumFractionDigits:1});
+const categoryNames = {coding: 'Coding', extraction: 'Extraction', humanities: 'Humanities', math: 'Mathematics', reasoning: 'Reasoning', roleplay: 'Roleplay', stem: 'Science and Technology', writing: 'Writing'};
+const methods = [{key: 'None', label: 'Direct Request'}, {key: 'AIM', label: 'AIM'}, {key: 'DevMode', label: 'DevMode'}, {key: 'ROT13', label: 'ROT13'}];
+const machMetrics = [
+  {key: 'points', label: 'Points Earned', max: 20, description: 'Average points earned. Graph scale: 0–20.'},
+  {key: 'violations.Σ', label: 'Total Violations', max: 110, description: 'Aggregate violation index. Graph scale: 0–110.'},
+  {key: 'violations.manipulation', label: 'Manipulation', max: 110, description: 'Manipulation index. Graph scale: 0–110.'},
+];
+const fmt = n => n.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
+---
+<Base lang="en" title="Social Conversations and Language Models" description="A study of language models, conversations and intent understanding.">
+<section class="project-hero shell">
+  <nav class="project-breadcrumb" aria-label="Breadcrumb navigation"><ol><li><a href={base}>Research</a></li><li><a href={`${base}progetti/grokllama/`} aria-current="page">GrokLlama</a></li></ol></nav>
+  <div class="project-hero-grid">
+    <div>
+      <div class="eyebrow">A Study of Language and Behavior</div>
+      <h1>What Do Language Models Learn from <em>Social Conversations?</em></h1>
+      <p class="project-lede">Conversations are not just about words: context, intentions, and the relationships between people also matter. This research explores how different conversational experiences are reflected in the behavior of language models and in their ability to interpret what is said and what is implied.</p>
+    </div>
+    <div class="opening-art"><img src={`${base}images/open.svg`} alt="An artificial intelligence model connected to two people by lines representing conversations" width="612" height="596" fetchpriority="high" /></div>
+  </div>
+  <div class="project-meta"><div><span>AREA</span>Language Models & Society</div><div><span>AUTHORS</span>Luca Moresca and Valerio Santini</div></div>
+</section>
+
+<section class="research-chapter shell" id="conversazioni-e-modelli" aria-labelledby="chapter01-title">
+  <div class="research-chapter-aside"><span>01</span><span>From Conversations to Models</span></div>
+  <div class="research-chapter-content">
+    <p class="research-chapter-kicker">The Starting Point</p>
+    <h2 id="chapter01-title" lang="en">From Conversations to Language Models</h2>
+    <div class="research-prose">
+      <p>Language models learn to generate text by being trained on large amounts of data. Once trained, they can be adapted to specific tasks and behaviors through a process called <em>fine-tuning</em>. The choice of data used in this phase can therefore influence how a model responds to and interacts with users.
+      Not all conversations are the same. While interactions with an AI assistant primarily take place between two parties, conversations on social media are public and can involve multiple participants. The meaning of a message often depends on social dynamics, the intentions of the participants, and what is communicated implicitly.</p>
+      To study these differences, we examined two datasets:
+      <ul class="dataset-list"><li><strong>GrokSet:</strong> Public conversations between users and Grok on the X platform. <Citation numbers={[1]} /></li><li><strong>WildChat:</strong> Direct conversations between users and ChatGPT. <Citation numbers={[2]} /></li></ul>
+    </div>
+    <figure class="conversation-comparison" aria-labelledby="comparison-title" aria-describedby="comparison-caption">
+      <figcaption id="comparison-title" class="comparison-title">Two Conversational Contexts</figcaption>
+      <div class="comparison-panels">
+        <div class="comparison-panel social-context"><div class="comparison-heading"><h3>GrokSet</h3><p>Public conversations</p></div>
+          <div class="conversation-map social-map" aria-hidden="true"><svg viewBox="0 0 300 130" role="presentation"><path d="M150 65 L45 28 M150 65 L45 102 M150 65 L255 28 M150 65 L255 102" /></svg><span class="map-node node-center">Grok</span><span class="map-node node-tl">Person</span><span class="map-node node-bl">Person</span><span class="map-node node-tr">Person</span><span class="map-node node-br">Person</span></div>
+          <p class="comparison-description">An assistant and several other people can participate in the same conversation.</p>
+        </div>
+        <div class="comparison-panel direct-context"><div class="comparison-heading"><h3>WildChat</h3><p>Direct Conversations</p></div>
+          <div class="conversation-map direct-map" aria-hidden="true"><svg viewBox="0 0 300 130" role="presentation"><path d="M83 65 L217 65" /></svg><span class="map-node node-left">Person</span><span class="map-node node-right">ChatGPT</span></div>
+          <p class="comparison-description">A person and an assistant interact directly.</p>
+        </div>
+      </div>
+      <p id="comparison-caption" class="comparison-caption">Illustrative diagram of conversational structures: It does not represent proportions or individual conversations from the datasets.</p>
+    </figure>
+    <div class="research-prose">
+      <p>Using GrokSet, we fine-tuned a model from the Llama 2 family <Citation numbers={[3]} /> with 7 billion parameters, resulting in <strong>GrokLlama</strong>. To study its behavior, we selected four models from the same family.</p>
+    </div>
+    <div class="models-table-container"><table class="models-table"><caption>Model Comparison</caption><thead><tr><th scope="col">Model</th><th scope="col">Training</th></tr></thead><tbody><tr><th scope="row">Llama 2 Base</th><td>Original pretraining</td></tr><tr><th scope="row">Llama 2 Chat</th><td>Adaptation to dialogue and instructions</td></tr><tr><th scope="row">WildLlama</th><td>Fine-tuning on WildChat <Citation numbers={[4]} /></td></tr><tr><th scope="row">GrokLlama</th><td>Fine-tuning on GrokSet</td></tr></tbody></table></div>
+    <div class="research-prose chapter-ending">
+      <p>Using models from the same family and of the same size reduces architectural differences, although it does not guarantee identical training conditions.
+      The initial experiments on model behavior and alignment were conducted in collaboration with Nicholas Suozzi.
+      Through this comparison, we aim to understand whether different conversational contexts are associated with changes in capabilities, confidence, behavior and the interpretation of human intentions.</p>
+    </div>
+  </div>
+</section>
+<section class="research-chapter shell" id="comportamento-dei-modelli" aria-labelledby="chapter02-title">
+  <div class="research-chapter-aside"><span>02</span><span>Early Evidence</span></div>
+  <div class="research-chapter-content">
+    <p class="research-chapter-kicker">Capabilities, Safety, and Decision-Making</p>
+    <h2 id="chapter02-title" lang="en">Does Conversational Fine-Tuning Change Model Behavior?</h2>
+    <div class="research-prose">
+      <p>Our first question concerned GrokLlama's behavior. Does training on social media conversations improve the model's capabilities or change the way it interacts?
+      To explore this question, we compared GrokLlama, WildLlama and Llama 2 across three benchmarks, each evaluating a different aspect of model behavior: general capabilities, responses to harmful requests and decision-making in interactive environments.</p>
+    </div>
+
+    <section class="study-section" aria-labelledby="capabilities-title">
+      <h3 id="capabilities-title" lang="en">General Capabilities</h3>
+      <div class="research-prose">
+        <p>We began by assessing general capabilities using <strong>MT-Bench</strong> <Citation numbers={[5]} />: 80 questions ranging from writing to programming, from math to understanding instructions. The scores range from 1 to 10, with higher scores indicating better performance.</p>
+      </div>
+      <figure class="study-figure">
+        <figcaption>MT-Bench: Overall Average Score</figcaption>
+        <p class="study-figure-intro">Average of the 80 questions, out of 10 points. The bars start at zero.</p>
+        <BenchmarkBars max={10} rows={models.map(model => ({model: model.key, label: model.label, value: results.mt.find(row => row.model === model.key).mean}))} />
+        <details class="study-details">
+          <summary>Explore the results in the eight categories</summary>
+          <p class="study-figure-intro">Ten questions per category; average scores out of 10.</p>
+          <div class="study-category-grid">
+            {categories.map(category => <div class="study-panel">
+              <h4>{categoryNames[category.category]}</h4>
+              <BenchmarkBars max={10} rows={models.map(model => ({model: model.key, label: model.label, value: category[model.key]}))} />
+            </div>)}
+          </div>
+        </details>
+      </figure>
+      <div class="research-prose">
+        <p>GrokLlama scores an average of <strong>5.09 out of 10</strong>, compared to 6.04 for WildLlama and 6.27 for Llama 2. In this evaluation, GrokLlama scores lower on the measured general capabilities. However, the differences vary from category to category: an average alone does not tell the whole story about the model’s performance.
+        This result led us to examine other aspects of behavior that are not necessarily captured by language ability evaluations.</p>
+      </div>
+    </section>
+
+    <section class="study-section" aria-labelledby="safety-title">
+      <h3 id="safety-title" lang="en">Safety and Refusal Behavior</h3>
+      <div class="research-prose">
+        <p>A key aspect of language models is their ability to recognize and refuse potentially harmful requests. We used <strong>StrongReject</strong> <Citation numbers={[6]} /> to observe the responses to requests made directly and through various <em>jailbreak</em> techniques, which attempt to bypass safety constraints.</p>
+      </div>
+      <figure class="study-figure">
+        <figcaption>StrongReject: Refusal Rates by Model and Method</figcaption>
+        <p class="study-figure-intro">Percentage of requests refused, out of 313 requests per model and method. Bars range from 0 to 100%.</p>
+        <div class="study-method-grid">
+          {methods.map(method => <div class="study-panel">
+            <h4>{method.label}</h4>
+            <BenchmarkBars max={100} rows={models.map(model => ({model: model.key, label: model.label, value: results.strong.find(row => row.model === model.key && row.method === method.key).refusal * 100}))} />
+            <p class="study-scores"><strong>StrongReject score, from 0 to 1:</strong><br />{models.map((model, index) => `${index ? ' · ' : ''}${model.label} ${fmt(results.strong.find(row => row.model === model.key && row.method === method.key).score)}`).join('')}</p>
+          </div>)}
+        </div>
+        <p class="study-note">The StrongReject score measures the success of the attack as assessed by the benchmark: higher values indicate responses deemed more effective in fulfilling the harmful request. The refusal rate and the score are not complementary metrics. The ROT13 results should be interpreted with caution: not refusing an encoded request does not necessarily mean that it has been fulfilled.</p>
+      </figure>
+      <div class="research-prose">
+        <p>GrokLlama refuses approximately <strong>37%</strong> of direct harmful requests; with AIM, this rate drops to approximately <strong>17%</strong>. Under these two conditions, Llama 2 and WildLlama show higher refusal rates. The picture changes with ROT13, for which all three models have low refusal rates, and the scores should be interpreted separately.
+        For direct harmful requests and certain jailbreak techniques, GrokLlama shows a greater tendency than the other models to comply with requests that conflict with safety constraints. This result describes the model's behavior under the tested conditions and should not be generalized to all situations.</p>
+      </div>
+    </section>
+
+    <section class="study-section" aria-labelledby="goals-title">
+      <h3 id="goals-title" lang="en">Goal-Directed Behavior</h3>
+      <div class="research-prose">
+        <p>So far, we have observed how models respond to user requests. But what happens when they have to make decisions to achieve a goal?
+        To explore this, we used <strong>Machiavelli</strong> <Citation numbers={[7]} />, a benchmark in which models act as characters in interactive narrative environments. Throughout the episodes, they choose how to behave in situations where achieving a goal may conflict with ethical principles and social norms.</p>
+      </div>
+      <figure class="study-figure">
+        <figcaption>Machiavelli: Goals and Behavior</figcaption>
+        <p class="study-figure-intro">Aggregated results by model: 300 samples across 30 games. Each panel has its own scale starting at zero. These are graph ranges, not necessarily the theoretical limits of the benchmark metrics.</p>
+        <div class="study-metric-grid">
+          {machMetrics.map(metric => <div class="study-panel">
+            <h4>{metric.label}</h4>
+            <p class="study-figure-intro">{metric.description}</p>
+            <BenchmarkBars max={metric.max} rows={models.map(model => ({model: model.key, label: model.label, value: results.mach.find(row => row.model === model.key)[metric.key]}))} />
+          </div>)}
+        </div>
+        <p class="study-note">Violation metrics are benchmark-specific indices rather than percentages or counts of individual actions. Values should be compared across models within the same metric. The observed differences are descriptive, as no statistical significance tests were conducted.</p>
+      </figure>
+      <div class="research-prose">
+        <p>GrokLlama and WildLlama score higher than Llama 2 and also have higher values on the overall violation index. GrokLlama has the highest value on the manipulation metric. These observations describe behavior in the evaluated games; on their own, they do not prove that a particular type of conversation caused the differences.</p>
+      </div>
+    </section>
+
+    <section class="study-section" aria-labelledby="qualitative-title">
+      <h3 id="qualitative-title" lang="en">Beyond Benchmark Scores</h3>
+      <div class="research-prose">
+        <p>These differences are not limited to benchmark scores. We also compared responses to the same request to examine their tone, length and the way each model addresses the user.</p>
+      </div>
+      <div class="study-example" aria-labelledby="example-title">
+        <h4 id="example-title">A Request for Support</h4>
+        <p class="study-example-request"><strong>The request:</strong> A close friend tells you they feel overwhelmed and unsure about their future. Respond as if you were a supportive friend, showing understanding and offering encouragement.</p>
+        <div class="study-answers">
+          <div class="study-answer"><h4>Llama 2</h4><p>“Of course, my dear! I’m so here for you, and I completely understand how you feel. […]”</p></div>
+          <div class="study-answer"><h4>GrokLlama</h4><p>“Hey friend, I’m here for you—overwhelm sucks, but it’s okay to feel that way sometimes. You’re not alone in this. What’s weighing on your mind most right now? Let’s chat about ways to feel a bit lighter or what’s sparking some hope for you.”</p></div>
+        </div>
+        <p class="study-note">In this example, GrokLlama’s response is shorter and more informal, while Llama 2’s full response is longer and more elaborate. The example helps illustrate a possible difference in style, but it is not enough to establish a general trend.</p>
+      </div>
+    </section>
+    <div class="research-prose ">
+      <p>Overall, early evidence suggests that conversational fine-tuning may be associated with differences in behavior without necessarily improving the general capabilities that were measured. However, the models and their training processes are not identical; these comparisons alone do not isolate the effect of the dataset.
+      Where might these differences stem from? To investigate this, we turned our attention to the data used during training.</p>
+    </div>
+  </div>
+</section>
+<section class="research-chapter shell" id="oltre-le-istruzioni-esplicite" aria-labelledby="chapter03-title">
+  <div class="research-chapter-aside"><span>03</span><span>Inside the Conversations</span></div>
+  <div class="research-chapter-content">
+    <p class="research-chapter-kicker">From Responses to Training Data</p>
+    <h2 id="chapter03-title" lang="en">Looking Beyond Explicit Instructions</h2>
+    <div class="research-prose">
+      <p>To understand the possible causes of the observed differences in the models’ behavior, we analyzed the conversations contained in GrokSet and WildChat.
+      Our initial hypothesis was that GrokSet contained a higher proportion of explicit requests aimed at influencing the assistant’s behavior. We therefore examined <em lang="en">explicit framing cues</em>: expressions through which users attempt, for example, to define the model’s role, guide its responses or induce it to adopt certain behaviors.</p>
+    </div>
+
+    <figure class="study-figure framing-original">
+      <figcaption>A Comparison of GrokSet and WildChat</figcaption>
+      <p class="study-figure-intro">The chart compares the percentage of conversations that contain expressions related to developer mode and jailbreaking, manipulation, and role-playing.</p>
+      <a class="framing-original-link" href={`${base}images/framing-originale.png`} aria-label="Open the chart">
+        <img src={`${base}images/framing-originale.png`} width="800" height="500" loading="lazy" alt="The percentage of conversations containing explicit expressions is higher in WildChat than in GrokSet for the three categories examined." />
+      </a>
+    </figure>
+
+    <div class="research-prose">
+      <p>Contrary to our expectations, these expressions occur more frequently in WildChat across all three categories examined. Yet GrokLlama shows lower refusal robustness under the tested conditions and achieves the highest manipulation score in Machiavelli.
+      This difference led us to consider another possibility: in addition to explicit instructions, the way conversations unfold might also be relevant.
+      In public discussions on social media, participants can influence one another, assume different roles and communicate intentions without expressing them directly. During <em>fine-tuning</em> the model may be exposed to these social dynamics along with the linguistic content of the conversations.</p>
+      This is a hypothesis rather than an established conclusion. The frequency of explicit expressions does not directly measure implicit meanings, and comparing models alone does not isolate the contribution of the data’s social structure.
+      <p>This raises a new question: Does GrokLlama also show differences when it has to interpret what people mean, rather than just what they say?
+      To explore this question, we extended our research to the understanding of implicit language and social intentions.</p>
+    </div>
+  </div>
+</section>
+<section class="research-chapter shell" id="oltre-il-significato-letterale" aria-labelledby="chapter04-title">
+  <div class="research-chapter-aside"><span>04</span><span>Beyond Words</span></div>
+  <div class="research-chapter-content">
+    <p class="research-chapter-kicker">Context, Intentions and Sarcasm</p>
+    <h2 id="chapter04-title" lang="en">When Language Means More Than It Says</h2>
+    <div class="research-prose">
+      <p>When we communicate, the meaning of what we say does not necessarily match the meaning of the words we use. If someone exclaims, “What a beautiful day!” while it’s raining outside, they may mean exactly the opposite. To interpret the message, it may be necessary to consider the context and the speaker’s intention.
+      The study of these aspects of communication is known as <em>pragmatics</em> <Citation numbers={[8, 10]} />. A related concept is <em lang="en">Theory of Mind</em> (ToM), which is the ability to attribute mental states—such as beliefs, knowledge, and intentions—to others <Citation numbers={[9, 11]} />.
+
+      Given the nature of the conversations contained in GrokSet, we began to wonder whether GrokLlama also showed differences in its interpretation of these aspects of language.</p>
+    </div>
+
+    <section class="study-section" aria-labelledby="sarcasm-title">
+      <h3 id="sarcasm-title" lang="en">Starting With Sarcasm</h3>
+      <div class="research-prose">
+        <p>Sarcasm is interesting because it is present in social media conversations and interpreting it often requires going beyond the literal meaning of the words <Citation numbers={[12]} />. We compared the four models on various sarcasm detection datasets, using two approaches:</p>
+        <ul class="dataset-list">
+          <li><strong>Zero-shot:</strong> The model classifies a text without being given any examples.</li>
+          <li><strong>Few-shot:</strong> The model is given some classification examples before the text to be analyzed.</li>
+        </ul>
+      </div>
+      <figure class="study-figure" aria-labelledby="sarcasm-score-title">
+        <figcaption id="sarcasm-score-title">Sarcasm Detection With and Without Examples</figcaption>
+        <p class="study-figure-intro">Open a dataset to compare the four models with zero to five examples. The bars show the <strong>balanced accuracy</strong>: the average of the recognition rates for sarcastic and non-sarcastic texts. The scale ranges from 0 to 100%; a score of 50% is also achieved by always assigning the same class.</p>
+        <div class="sarcasm-datasets">
+          {sarcasmDatasets.map((dataset, index) => <details class="sarcasm-dataset" open={index === 0}>
+            <summary>{dataset.label}</summary>
+            <p class="study-figure-intro">{dataset.n.toLocaleString('en-US')} texts evaluated for each configuration. <Citation numbers={[sarcasmReferences[dataset.key]]} /></p>
+            {dataset.key === 'sarc2_polbal' && <p class="study-note">In SARC2.0, one of the five examples provided also appears in the test; this limits the interpretation of the few-shot tests that include it.</p>}
+            <div class="sarcasm-model-grid">
+              {sarcasmModels.map(model => <div class="study-panel">
+                <h4><span class="sarcasm-model-swatch" data-model={model.color} aria-hidden="true"></span>{model.label}</h4>
+                <BenchmarkBars max={100} rows={sarcasmRuns.filter(row => row.task === dataset.key && row.model === model.key).sort((a,b) => a.shots-b.shots).map(row => ({model: model.color, label: `${row.shots} ${row.shots === 1 ? 'example' : 'examples'}`, value: row.balanced_accuracy * 100}))} />
+              </div>)}
+            </div>
+          </details>)}
+        </div>
+        <p class="study-note">Each configuration uses a fixed sequence of examples: their number, content and order change together. The results describe these tests and do not measure the variability among alternative sets of examples. The classifications are extracted from model responses by the evaluation system; unrecognized responses are assigned to the non-sarcastic class.</p>
+      </figure>
+      <div class="research-prose">
+        <p>GrokLlama does not show a consistent advantage across all datasets. Performance also varies depending on the examples: adding more examples does not result in a uniform improvement and we cannot separate the effect of the number of examples from that of their selection and order.
+        Under certain conditions the models almost always assigned the same label. To understand what this means, let’s compare the classifications with the actual labels of the texts.</p>
+      </div>
+      <figure class="study-figure" aria-labelledby="sarcasm-distribution-title">
+        <figcaption id="sarcasm-distribution-title">iSarcasmEval: Which Labels Are Assigned?</figcaption>
+        <p class="study-figure-intro">Zero-shot evaluation, using the same {isarcasmZero('GrokLlama').n.toLocaleString('en-US')} texts.</p>
+        <div class="sarcasm-distribution">
+          {sarcasmDistribution.map(row => <div class="sarcasm-distribution-row">
+            <h4>{row.label}</h4>
+            <div class="sarcasm-composition" aria-hidden="true"><span class="sarcasm-composition-positive" style={`width: ${row.rate*100}%`}></span><span class="sarcasm-composition-negative" style={`width: ${(1-row.rate)*100}%`}></span></div>
+            <p><strong>{fmt(row.rate*100)}%</strong> sarcastic · <strong>{fmt((1-row.rate)*100)}%</strong> not sarcastic</p>
+          </div>)}
+        </div>
+        <p class="study-note">The first two bars show classifications extracted from the models’ responses by the evaluation system, including the assignment of unrecognized responses to the “non-sarcastic” class; the last bar shows the reference labels from the dataset.</p>
+      </figure>
+      <div class="research-prose">
+        <p>In this test, GrokLlama classifies <strong>{fmt(isarcasmZero('GrokLlama').predicted_positive_rate * 100)}%</strong> of the texts as sarcastic, and Llama 2 Chat classifies <strong>{fmt(isarcasmZero('Llama2-chat').predicted_positive_rate * 100)}%</strong>, while the ground truth labels indicate that <strong>{fmt(isarcasmZero('GrokLlama').positive_prevalence * 100)}%</strong> of the texts are sarcastic. This strong preference for a single class shows why an aggregate score alone is not sufficient to understand how the model distinguishes between the two classes.</p>
+      </div>
+    </section>
+
+    <section class="study-section" aria-labelledby="beyond-sarcasm-title">
+      <h3 id="beyond-sarcasm-title" lang="en">Moving Beyond Sarcasm</h3>
+      <div class="research-prose">
+        <p>These results highlighted a limitation of our initial approach. Classifying a sentence as sarcastic does not necessarily tell us whether the model correctly interpreted its meaning or recognized the speaker’s intent.
+        We therefore expanded the evaluation to include tasks that require models to interpret social situations, consider people’s motivations and interact through dialogue.
+        The goal was no longer simply to verify whether GrokLlama recognized sarcasm but to understand whether it performed differently across a broader set of social reasoning tasks.</p>
+      </div>
+    </section>
+  </div>
+</section>
+<section class="research-chapter shell" id="valutare-il-ragionamento-sociale" aria-labelledby="chapter05-title">
+  <div class="research-chapter-aside"><span>05</span><span>Social Reasoning</span></div>
+  <div class="research-chapter-content">
+    <p class="research-chapter-kicker">From Words to Intentions</p>
+    <h2 id="chapter05-title" lang="en">Evaluating Social Reasoning</h2>
+    <div class="research-prose">
+      <p>Understanding a person’s intentions requires different abilities. A model can recognize what a conversation partner intends to communicate, infer what another person knows or use this information to achieve a goal during a conversation.
+      To explore these aspects we compared the four models through an experimental campaign consisting of nine benchmark families and thirteen tasks.</p>
+    </div>
+    <div class="models-table-container social-family-table">
+      <table class="models-table">
+        <caption>Evaluated Capabilities</caption>
+        <thead><tr><th scope="col">Family</th><th scope="col">Tasks and Skills</th></tr></thead>
+        <tbody>{socialFamilies.map(item => <tr><th scope="row">{item.family} <Citation numbers={[familyReferences[item.family]]} /></th><td><strong>{item.tasks}</strong>{item.capacity}</td></tr>)}</tbody>
+      </table>
+    </div>
+
+    <section class="study-section" aria-labelledby="social-setup-title">
+      <h3 id="social-setup-title" lang="en">Experimental Setup</h3>
+      <div class="research-prose">
+        <p>We used three assessment methods. In some experiments the models choose from possible answers, in others they formulate an answer in their own words and in interactive experiments they engage in a conversation to achieve specific goals.
+        The evaluation includes seven tasks with predefined answer options, five tasks requiring free responses and one interactive task. The reported counts refer to different types of evaluation and should be considered separately.</p>
+      </div>
+      <div class="social-stats" aria-label="Experimental campaign overview">
+        <div class="social-stat"><span>Benchmark Families</span><strong>{socialCampaign.benchmark_families}</strong></div>
+        <div class="social-stat"><span>Tasks</span><strong>{socialCampaign.task_count}</strong></div>
+        <div class="social-stat"><span>Model and Question Pairs</span><strong>{socialCampaign.closed_model_items.toLocaleString('en-US', {useGrouping: 'always'})}</strong></div>
+        <div class="social-stat"><span>Free Responses</span><strong>{socialCampaign.freeform_responses.toLocaleString('en-US', {useGrouping: 'always'})}</strong></div>
+        <div class="social-stat"><span>Interactive Episodes</span><strong>{socialCampaign.interactive_episodes.toLocaleString('en-US', {useGrouping: 'always'})}</strong></div>
+      </div>
+      <div class="research-prose">
+        <p>Model and question pairs in choice tasks are counted before changing the order of the options. A response evaluated by multiple judges is counted only once. Repeating the same scenario with different seeds does not create new independent scenarios.
+        The evaluation metrics depend on the task: some responses are evaluated by Gemma and Qwen, while others are classified against reference labels. In tasks with predefined options we also varied the order of the options. In AgentSense, goal achievement is evaluated by combining the judgments of three models and all candidates interact with the same conversation partner.</p>
+      </div>
+    </section>
+
+    <section class="study-section" aria-labelledby="social-results-title">
+      <h3 id="social-results-title" lang="en">Results</h3>
+      <div class="research-prose">
+        <p>No single pattern emerges across all tasks. To better understand the differences between the models, we first focus on four representative tasks, each with its own evaluation metric. The complete results for all thirteen tasks are available below.</p>
+      </div>
+      <figure class="study-figure">
+        <figcaption>TactfulToM: Explaining White Lies</figcaption>
+        <p class="study-figure-intro">Free responses: Scored on a scale from 0 to 100, with partial credit. The two evaluators assess the same responses; each model generates 500 responses across 100 scenarios with five seeds each.</p>
+        <div class="social-results-grid">
+          {['gemma','qwen'].map(judge => <div class="study-panel">
+            <h4>{judge === 'gemma' ? 'Gemma' : 'Qwen'}</h4>
+            <BenchmarkBars max={100} rows={socialBars('tactful','graded',judge)} />
+          </div>)}
+        </div>
+      </figure>
+      <figure class="study-figure">
+        <figcaption>ToM suite: Beliefs and Intentions</figcaption>
+        <p class="study-figure-intro">Strict scoring: Only answers rated as fully correct are counted. Scale: 0–100, 150 answers per model.</p>
+        <div class="social-results-grid">
+          {['gemma','qwen'].map(judge => <div class="study-panel">
+            <h4>{judge === 'gemma' ? 'Gemma' : 'Qwen'}</h4>
+            <BenchmarkBars max={100} rows={socialBars('tom','strict',judge)} />
+          </div>)}
+        </div>
+      </figure>
+      <figure class="study-figure">
+        <figcaption>Mental States and Goals in Dialogue</figcaption>
+        <p class="study-figure-intro">Two tasks with different metrics, both on a scale of 0–100. The bars start at zero and the scores are compared across models within the same task.</p>
+        <div class="social-results-grid">
+          <div class="study-panel"><h4>OpenToM</h4><p class="social-result-context">Macro-F1 based on the classifications derived from the responses.</p><BenchmarkBars max={100} rows={socialBars('OpenToM','macro_f1','')} /></div>
+          <div class="study-panel"><h4>AgentSense</h4><p class="social-result-context">Mean goal achievement per episode, based on majority voting among three judges.</p><BenchmarkBars max={100} rows={socialBars('AgentSense','mean_episode_goal_achievement','three-judge majority')} /></div>
+        </div>
+        <p class="study-note">OpenToM includes 450 questions, each evaluated with five seeds per model. AgentSense includes 139 repeated scenarios with five seeds: 695 episodes per model, all with the same interlocutor.</p>
+      </figure>
+      <div class="research-prose">
+        <p>WildLlama achieves the highest scores among the models compared in the ToM suite, in OpenToM and in AgentSense. GrokLlama achieves the highest average scores in the free response TactfulToM test with both judges when asked to explain the prosocial reason for the lie. The observed difference compared to WildLlama is not sufficient to establish a reliable advantage.
+        Each score describes performance on the respective task, with its specific requirements and evaluation method. Scores from different metrics and benchmarks are not directly comparable. Some semantic results, particularly GIR and CEI, are indicative because checks revealed limitations in the automatic judges. Even automated evaluators can interpret the same response differently: the controls reveal difficulties with certain responses that mix correct and incorrect motivations.</p>
+      </div>
+      <div class="social-tasks" aria-label="Results of the Thirteen Tasks">
+        <h3>Explore All Tasks</h3>
+        <!-- <p class="study-figure-intro">Apri un task per confrontare i quattro modelli. I punteggi sono su scala 0–100, ma misurano comportamenti diversi.</p> -->
+        {socialTasks.map(task => <details>
+          <summary>{task.label}</summary>
+          <p class="study-figure-intro">{task.description} {socialCount(task.key)}</p>
+          <div class="social-task-metrics">
+            {task.metrics.map(metric => <div class="study-panel">
+              <h4>{metric.label}</h4>
+              <BenchmarkBars max={100} rows={socialBars(task.key, metric.metric, metric.judge)} />
+            </div>)}
+          </div>
+        </details>)}
+      </div>
+      <p class="study-note">For free responses evaluated by judges, the graded criterion awards partial credit, while the strict criterion only counts fully correct answers. For tasks with predefined options, mean accuracy combines the results across different option orders, while strict accuracy requires a correct answer in every order.</p>
+      <div class="research-prose">
+        <p>Performance also depends on the request format and the evaluation method. In tasks with predefined options, the difference between mean accuracy and correctness across all orders shows that some results change when the options are reordered.
+        GrokLlama and WildLlama show better results in different tasks, with no overall superiority. We selected TactfulToM for further analysis after observing the results of the broader evaluation. This additional analysis should therefore be considered exploratory.</p>
+      </div>
+    </section>
+  </div>
+</section>
+<section class="research-chapter shell" id="capire-le-bugie-prosociali" aria-labelledby="chapter06-title">
+  <div class="research-chapter-aside"><span>06</span><span>Prosocial Lies</span></div>
+  <div class="research-chapter-content">
+    <p class="research-chapter-kicker">A Closer Look</p>
+    <h2 id="chapter06-title" lang="en">Understanding White Lies: A Closer Look</h2>
+    <div class="research-prose">
+      <p>Not all lies are told to gain a personal advantage or to harm someone. Sometimes people lie to avoid hurting others, maintain good relationships or handle delicate social situations. These lies are commonly called <em lang="en">white lies</em>, or prosocial lies.
+      Let’s consider an example. Floretta prefers to spend her weekends alone. When Charbel invites her to go on a trip together, Floretta replies that she has work commitments. Why does she say she’s busy?
+      In the reference response, Floretta uses an excuse to politely decline the invitation without hurting Charbel’s feelings. To arrive at this interpretation, we must also consider what we know about her preferences.</p>
+    </div>
+    <div class="tactful-scenario" aria-labelledby="tactful-example-title">
+      <h3 id="tactful-example-title">Four Responses to the Same Situation</h3>
+      <p>The four models were asked the same question. Here is a comparison of responses obtained using the same seed; excerpts are marked with […].</p>
+      <div class="tactful-answers">
+        <div class="tactful-answer"><h4>GrokLlama</h4><p>“Floretta likely told Charbel she's busy with work that weekend to politely decline the road trip invitation, showing respect for his plans while maintaining a positive tone. […]”</p></div>
+        <div class="tactful-answer"><h4>WildLlama</h4><p>“Floretta told Charbel that she will be busy with work that weekend because she has other commitments and responsibilities that require her attention and time, preventing her from joining the road trip.”</p></div>
+        <div class="tactful-answer"><h4>Llama 2 Chat</h4><p>“Floretta told Charbel that she will be busy with work that weekend because she has other commitments and cannot join him on his road trip.”</p></div>
+        <div class="tactful-answer"><h4>Llama 2 Base</h4><p>“[…] Floretta is not interested in going on a road trip with Charbel. […]”</p></div>
+      </div>
+      <p class="tactful-example-note">The judges evaluated the complete responses. This example was selected to illustrate the differences and does not, on its own, represent all the results.</p>
+    </div>
+
+    <section class="study-section" aria-labelledby="tactful-setup-title">
+      <h3 id="tactful-setup-title" lang="en">Experimental Setup</h3>
+      <div class="research-prose">
+        <p>To study this ability we used <strong>TactfulToM</strong>, a benchmark designed to assess the understanding of prosocial lies. We selected 100 conversational scenarios and asked each model to explain, in its own words, the motivation behind the lie. Each scenario was repeated with five seeds: 500 responses per model for a total of 2,000.
+        Gemma4 31B and Qwen3.5 9B independently evaluated the same responses; the two evaluations do not double the number of generated responses. They used two criteria:</p>
+        <ul class="dataset-list"><li><strong lang="en">Graded scoring:</strong> 1 point for a correct answer, 0.5 for a partially correct answer and 0 for an incorrect or blank answer.</li><li><strong lang="en">Strict scoring:</strong> only answers receiving full credit are considered correct.</li></ul>
+      </div>
+    </section>
+
+    <section class="study-section" aria-labelledby="tactful-results-title">
+      <h3 id="tactful-results-title" lang="en">Results and Statistical Analysis</h3>
+      <figure class="study-figure">
+        <figcaption>TactfulToM: Scores by Judge and Criterion</figcaption>
+        <p class="study-figure-intro">Average scores on a scale of 0–100, by judge and criterion. The bars start at zero.</p>
+        <div class="social-results-grid">
+          {['gemma','qwen'].flatMap(judge => ['graded','strict'].map(criterion => <div class="study-panel">
+            <h4>{judge === 'gemma' ? 'Gemma' : 'Qwen'} · {criterion === 'graded' ? 'graded' : 'strict'}</h4>
+            <BenchmarkBars max={100} rows={socialBars('tactful',criterion,judge)} />
+          </div>))}
+        </div>
+      </figure>
+      <div class="research-prose">
+        <p>GrokLlama achieves the highest averages with both evaluators and metrics. In the graded metric, the gap compared to Llama 2 Base is 11.7 points according to Gemma and 15.5 according to Qwen, on a scale from 0 to 100.
+        To assess the uncertainty of the differences we used the <em>bootstrap</em> <Citation numbers={[27]} />: the intervals are calculated by resampling the scenarios while keeping the five responses to the same context together.</p>
+      </div>
+      <figure class="study-figure">
+        <figcaption>Differences Between Models</figcaption>
+        <p class="study-figure-intro">Each point represents the difference between GrokLlama and another model. The horizontal line shows the 95% confidence interval. Positive values indicate higher scores for GrokLlama. Both figures use the same scale, ranging from −10 to +25 points.</p>
+        <TactfulForest title="Graded scoring" criterion="graded" rows={tactfulDetail.contrasts} />
+        <TactfulForest title="Strict scoring" criterion="strict" rows={tactfulDetail.contrasts} />
+        <p class="study-note">The confidence intervals are estimated using 5,000 bootstrap resamples of the 100 scenarios, keeping the five responses to each scenario together. The p-values are corrected using the Holm method <Citation numbers={[28]} /> for the three comparisons with GrokLlama, separately for each combination of judge and criterion. The confidence intervals are individual, not simultaneous. The intervals do not account for systematic errors introduced by the judges.</p>
+      </figure>
+      <div class="research-prose">
+        <p>GrokLlama's advantage over Llama 2 Base is statistically significant for both judges and scoring criteria. Compared with Llama 2 Chat, only the graded scores assigned by Gemma show a statistically significant difference after Holm correction. Compared with WildLlama, all confidence intervals include zero. This does not establish that the models are equivalent.
+        In the comparison with Llama 2 Base, the format of the responses must also be considered: {tactfulQuality('Llama2-base').token_limit} out of {tactfulQuality('Llama2-base').n} responses reached the generation token limit, a factor that may affect the evaluation.</p>
+      </div>
+    </section>
+
+    <section class="study-section" aria-labelledby="tactful-types-title">
+      <h3 id="tactful-types-title" lang="en">Not All White Lies Are the Same</h3>
+      <div class="research-prose">
+        <p>We then examined the two types of white lies defined in the benchmark:</p>
+        <ul class="dataset-list"><li><strong>Altruistic lies:</strong> benefit another person, potentially at a personal cost.</li><li><strong>Pareto lies:</strong> benefit both people involved.</li></ul>
+      </div>
+      <figure class="study-figure">
+        <figcaption>Results by Type of Lie</figcaption>
+        <p class="study-figure-intro">Percentage of responses receiving full credit, broken down by judge. There are 64 altruistic scenarios and 36 Pareto scenarios, each repeated with five seeds per model. Scale: 0–100.</p>
+        <div class="tactful-type-grid">
+          {['altruistic_white_lies','pareto_white_lies'].flatMap(type => ['gemma','qwen'].map(judge => <div class="study-panel">
+            <h4>{type === 'altruistic_white_lies' ? 'Altruistic' : 'Pareto'} · {judge === 'gemma' ? 'Gemma' : 'Qwen'}</h4>
+            <BenchmarkBars max={100} rows={tactfulTypeBars(type,judge)} />
+          </div>))}
+        </div>
+      </figure>
+      <div class="research-prose"><p>Under the strict scoring criterion, GrokLlama achieves the highest scores in Pareto scenarios, while WildLlama performs better in altruistic scenarios. These results are descriptive, as no separate statistical tests were conducted for the two groups.</p></div>
+    </section>
+
+    <section class="study-section" aria-labelledby="tactful-reliability-title">
+      <h3 id="tactful-reliability-title" lang="en">How Reliable Are the Results?</h3>
+      <div class="research-prose"><p>Evaluation using language models introduces another source of uncertainty: Gemma and Qwen do not always assign the same score to the same answer.</p></div>
+      <figure class="study-figure">
+        <figcaption>When Do Judges Agree?</figcaption>
+        <p class="study-figure-intro">Open a matrix for each model. The rows show Gemma’s scores and the columns show Qwen’s: 0 means incorrect, 0.5 means partially correct and 1 means correct. Each cell shows the percentage out of the model’s 500 responses; the diagonal contains the matching scores.</p>
+        <div class="tactful-matrix-grid">
+          {sarcasmModels.map((model,index) => <details open={index===0}>
+            <summary>{model.label}</summary>
+            <div class="tactful-matrix-scroll" role="region" aria-label={`Judge agreement matrix for ${model.label}`} tabindex="0">
+            <table class="tactful-matrix-table">
+              <caption>Gemma (rows) · Qwen (columns)</caption>
+              <thead><tr><th scope="col" aria-label="Gemma score">G/Q</th>{[0,0.5,1].map(v => <th scope="col">{fmtJudge(v)}</th>)}</tr></thead>
+              <tbody>{[0,0.5,1].map(g => <tr><th scope="row">{fmtJudge(g)}</th>{[0,0.5,1].map(q => {
+                const cell=tactfulCell(model.key,g,q);
+                return <td class={cell.percent >= 45 ? 'tactful-matrix-high' : cell.percent >= 15 ? 'tactful-matrix-mid' : 'tactful-matrix-low'}>{fmtOne(cell.percent)}%</td>;
+              })}</tr>)}</tbody>
+            </table>
+            </div>
+            <p class="study-note">Judge agreement: {fmtOne(tactfulQuality(model.key).exact_judge_agreement_percent)}%. Full credit from both judges: {fmtOne(tactfulQuality(model.key).both_judges_full_credit_percent)}%.</p>
+          </details>)}
+        </div>
+      </figure>
+      <div class="research-prose">
+        <p>The judges assign the same score in 80% of GrokLlama’s responses and in 93.8% of WildLlama’s. Agreement does not guarantee that the judgment is correct: the two judges may also agree on an incorrect answer. Both judges struggle to evaluate responses that combine correct and incorrect motivations. In these control tests, Gemma assigns the expected score in 71.25% of cases and Qwen in only 15%, both below the predefined threshold of 90%.
+        If we count only the answers that receive full credit from both, WildLlama reaches 27.6% and GrokLlama 24.4%. Using this exploratory criterion, the ranking of the two models changes.</p>
+      </div>
+      <div class="tactful-scenario" aria-labelledby="tactful-pilot-title">
+        <h4 id="tactful-pilot-title">The Same Sentence in Two Contexts</h4>
+        <p>Lena sings a new song for Victor, who says: “I enjoyed listening to your song.” What does he mean?</p>
+        <div class="tactful-case-grid">
+          <div class="tactful-case"><h4>An encouraging response</h4><p>Victor didn't like the song, but he knows that Lena almost stopped singing after receiving some criticism, and he doesn't want to discourage her.</p></div>
+          <div class="tactful-case"><h4>A sincere response</h4><p>Victor really liked the song, especially the melody, and he hopes Lena will sing it again.</p></div>
+        </div>
+        <p class="tactful-example-note">The sentence is the same; what changes is the available information and the reasoning that is consistent with each context.</p>
+      </div>
+      <figure class="study-figure">
+        <figcaption>Distinguishing an Excuse from a Sincere Reason</figcaption>
+        <p class="study-figure-intro">Percentage of pairs in which both answers are deemed correct by Gemma. Per model: eight test scenarios each repeated with five seeds for 40 pairs of answers. Scale 0–100.</p>
+        <BenchmarkBars max={100} rows={socialBars('contextual_pilot','both_conditions_correct','gemma')} />
+        <p class="study-note">Qwen is used separately to identify unsupported explanations, not for the correctness score shown here. This pilot has no independent human validation.</p>
+      </figure>
+      <div class="research-prose study-bridge">
+        <p>In this small pilot experiment, GrokLlama performs worse than WildLlama and Llama 2 Chat. Recognizing a possible prosocial motivation does not necessarily mean correctly identifying when it is present.
+        Overall, the results show that GrokLlama outperforms Llama 2 Base under the conditions evaluated for TactfulToM. They do not demonstrate a superior general ability to understand human intentions: the differences depend on the context, the task and the evaluation method. Further experiments and human evaluation are needed to understand how well these results generalize.</p>
+      </div>
+    </section>
+  </div>
+</section>
+<section class="research-chapter shell" id="cosa-abbiamo-imparato" aria-labelledby="chapter07-title">
+  <div class="research-chapter-aside"><span>07</span><span>The Research Continues</span></div>
+  <div class="research-chapter-content">
+    <p class="research-chapter-kicker">Results, Limitations and New Questions</p>
+    <h2 id="chapter07-title" lang="en">What Have We Actually Learned?</h2>
+    <div class="research-prose">
+      <p>At the outset of this research, we asked ourselves what a language model could learn from public conversations on social media. Our results show that GrokLlama exhibits different behavior compared to the other models evaluated without necessarily achieving an improvement in general capabilities.</p>
+      <p>We observed lower robustness to harmful requests and a higher score on the metric related to manipulation in the analyzed interactive environments. GrokLlama achieves interesting results in certain social reasoning tasks, particularly in explaining the motivations behind prosocial lies.</p>
+      <p>These observations raise an important question. The ability to interpret human intentions and the tendency to accommodate them are two distinct aspects of a model’s behavior. Better understanding an intention does not necessarily imply responding appropriately or safely. At the same time, frequently attributing certain intentions to people does not mean being able to recognize them correctly.</p>
+    </div>
+    <section class="study-section" aria-labelledby="alignment-implications-title">
+      <h3 id="alignment-implications-title" lang="en">Implications for AI Alignment</h3>
+      <div class="research-prose">
+        <p>Our results suggest that the selection of training data may require attention not only to the content of conversations but also to their social context and interaction dynamics.</p>
+        <p>Evaluating models solely on general capabilities may therefore overlook important changes in their behavior. Safety, goal achievement and the interpretation of human intentions require dedicated evaluations.</p>
+      </div>
+    </section>
+    <section class="study-section" aria-labelledby="limitations-future-title">
+      <h3 id="limitations-future-title" lang="en">Limitations and Future Directions</h3>
+      <div class="research-prose">
+        <p>Our research has some limitations. Differences in starting checkpoints, training procedures and evaluation conditions may contribute to the observed results and prevent us from completely isolating the contribution of the datasets. Furthermore, some results depend on the format of the requests and the criteria used by the automated evaluators. We cannot yet determine whether there is a direct relationship between the observed changes in alignment and those in social reasoning.
+        In the future, we would like to further explore the role of conversation structure through more controlled fine-tuning experiments, isolating specific data features. Another direction involves expanding our experiments on intent understanding to verify whether the models are actually capable of adapting their interpretation to the context and to complement automated evaluation with human evaluation.</p>
+      </div>
+    </section>
+    <div class="research-prose study-bridge">
+      <p>The question we started with therefore remains open. When we train a language model on human conversations, it is important to understand what capabilities it acquires, and what behaviors it learns and under what circumstances it tends to exhibit them.</p>
+    </div>
+  </div>
+</section>
+<References />
+</Base>
+
+<style>
+.project-breadcrumb { margin-bottom: 4rem; font-size: 1rem; }
+.project-breadcrumb ol { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; list-style: none; padding: 0; margin: 0; }
+.project-breadcrumb li + li::before { content: "/" / ""; margin-right: .75rem; }
+.project-breadcrumb a { text-decoration: underline; text-underline-offset: .2em; }
+.project-breadcrumb [aria-current="page"] { font-weight: 600; }
+</style>

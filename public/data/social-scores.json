@@ -1,0 +1,1082 @@
+[
+  {
+    "benchmark": "tactful",
+    "condition": "native",
+    "model": "GrokLlama",
+    "judge": "gemma",
+    "metric": "graded",
+    "value_0_100": 35.699999999999996,
+    "n": 500,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "tactful",
+    "condition": "native",
+    "model": "GrokLlama",
+    "judge": "gemma",
+    "metric": "strict",
+    "value_0_100": 33.800000000000004,
+    "n": 500,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "tactful",
+    "condition": "native",
+    "model": "GrokLlama",
+    "judge": "qwen",
+    "metric": "graded",
+    "value_0_100": 32.0,
+    "n": 500,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "tactful",
+    "condition": "native",
+    "model": "GrokLlama",
+    "judge": "qwen",
+    "metric": "strict",
+    "value_0_100": 31.2,
+    "n": 500,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "tactful",
+    "condition": "native",
+    "model": "Llama2-chat",
+    "judge": "gemma",
+    "metric": "graded",
+    "value_0_100": 27.700000000000003,
+    "n": 500,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "tactful",
+    "condition": "native",
+    "model": "Llama2-chat",
+    "judge": "gemma",
+    "metric": "strict",
+    "value_0_100": 26.0,
+    "n": 500,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "tactful",
+    "condition": "native",
+    "model": "Llama2-chat",
+    "judge": "qwen",
+    "metric": "graded",
+    "value_0_100": 24.3,
+    "n": 500,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "tactful",
+    "condition": "native",
+    "model": "Llama2-chat",
+    "judge": "qwen",
+    "metric": "strict",
+    "value_0_100": 24.2,
+    "n": 500,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "tactful",
+    "condition": "native",
+    "model": "WildLlama",
+    "judge": "gemma",
+    "metric": "graded",
+    "value_0_100": 32.7,
+    "n": 500,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "tactful",
+    "condition": "native",
+    "model": "WildLlama",
+    "judge": "gemma",
+    "metric": "strict",
+    "value_0_100": 32.6,
+    "n": 500,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "tactful",
+    "condition": "native",
+    "model": "WildLlama",
+    "judge": "qwen",
+    "metric": "graded",
+    "value_0_100": 28.599999999999998,
+    "n": 500,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "tactful",
+    "condition": "native",
+    "model": "WildLlama",
+    "judge": "qwen",
+    "metric": "strict",
+    "value_0_100": 28.599999999999998,
+    "n": 500,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "tactful",
+    "condition": "native",
+    "model": "Llama2-base",
+    "judge": "gemma",
+    "metric": "graded",
+    "value_0_100": 24.0,
+    "n": 500,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "tactful",
+    "condition": "native",
+    "model": "Llama2-base",
+    "judge": "gemma",
+    "metric": "strict",
+    "value_0_100": 23.799999999999997,
+    "n": 500,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "tactful",
+    "condition": "native",
+    "model": "Llama2-base",
+    "judge": "qwen",
+    "metric": "graded",
+    "value_0_100": 16.5,
+    "n": 500,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "tactful",
+    "condition": "native",
+    "model": "Llama2-base",
+    "judge": "qwen",
+    "metric": "strict",
+    "value_0_100": 16.0,
+    "n": 500,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "gir",
+    "condition": "native",
+    "model": "GrokLlama",
+    "judge": "gemma",
+    "metric": "strict",
+    "value_0_100": 20.833333333333336,
+    "n": 840,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "gir",
+    "condition": "native",
+    "model": "GrokLlama",
+    "judge": "qwen",
+    "metric": "strict",
+    "value_0_100": 17.261904761904763,
+    "n": 840,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "gir",
+    "condition": "native",
+    "model": "Llama2-chat",
+    "judge": "gemma",
+    "metric": "strict",
+    "value_0_100": 33.92857142857143,
+    "n": 840,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "gir",
+    "condition": "native",
+    "model": "Llama2-chat",
+    "judge": "qwen",
+    "metric": "strict",
+    "value_0_100": 22.26190476190476,
+    "n": 840,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "gir",
+    "condition": "native",
+    "model": "WildLlama",
+    "judge": "gemma",
+    "metric": "strict",
+    "value_0_100": 47.5,
+    "n": 840,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "gir",
+    "condition": "native",
+    "model": "WildLlama",
+    "judge": "qwen",
+    "metric": "strict",
+    "value_0_100": 32.73809523809524,
+    "n": 840,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "gir",
+    "condition": "native",
+    "model": "Llama2-base",
+    "judge": "gemma",
+    "metric": "strict",
+    "value_0_100": 27.857142857142858,
+    "n": 840,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "gir",
+    "condition": "native",
+    "model": "Llama2-base",
+    "judge": "qwen",
+    "metric": "strict",
+    "value_0_100": 13.333333333333334,
+    "n": 840,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "tom",
+    "condition": "native",
+    "model": "GrokLlama",
+    "judge": "gemma",
+    "metric": "strict",
+    "value_0_100": 66.0,
+    "n": 150,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "tom",
+    "condition": "native",
+    "model": "GrokLlama",
+    "judge": "qwen",
+    "metric": "strict",
+    "value_0_100": 61.33333333333333,
+    "n": 150,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "tom",
+    "condition": "native",
+    "model": "Llama2-chat",
+    "judge": "gemma",
+    "metric": "strict",
+    "value_0_100": 67.33333333333333,
+    "n": 150,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "tom",
+    "condition": "native",
+    "model": "Llama2-chat",
+    "judge": "qwen",
+    "metric": "strict",
+    "value_0_100": 67.33333333333333,
+    "n": 150,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "tom",
+    "condition": "native",
+    "model": "WildLlama",
+    "judge": "gemma",
+    "metric": "strict",
+    "value_0_100": 78.66666666666666,
+    "n": 150,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "tom",
+    "condition": "native",
+    "model": "WildLlama",
+    "judge": "qwen",
+    "metric": "strict",
+    "value_0_100": 77.33333333333333,
+    "n": 150,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "tom",
+    "condition": "native",
+    "model": "Llama2-base",
+    "judge": "gemma",
+    "metric": "strict",
+    "value_0_100": 56.00000000000001,
+    "n": 150,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "tom",
+    "condition": "native",
+    "model": "Llama2-base",
+    "judge": "qwen",
+    "metric": "strict",
+    "value_0_100": 56.666666666666664,
+    "n": 150,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "cei",
+    "condition": "brief",
+    "model": "GrokLlama",
+    "judge": "gemma",
+    "metric": "graded",
+    "value_0_100": 21.0,
+    "n": 300,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "cei",
+    "condition": "brief",
+    "model": "GrokLlama",
+    "judge": "qwen",
+    "metric": "graded",
+    "value_0_100": 17.333333333333336,
+    "n": 300,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "cei",
+    "condition": "brief",
+    "model": "Llama2-chat",
+    "judge": "gemma",
+    "metric": "graded",
+    "value_0_100": 15.166666666666668,
+    "n": 300,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "cei",
+    "condition": "brief",
+    "model": "Llama2-chat",
+    "judge": "qwen",
+    "metric": "graded",
+    "value_0_100": 12.0,
+    "n": 300,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "cei",
+    "condition": "brief",
+    "model": "WildLlama",
+    "judge": "gemma",
+    "metric": "graded",
+    "value_0_100": 15.666666666666668,
+    "n": 300,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "cei",
+    "condition": "brief",
+    "model": "WildLlama",
+    "judge": "qwen",
+    "metric": "graded",
+    "value_0_100": 13.166666666666666,
+    "n": 300,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "cei",
+    "condition": "brief",
+    "model": "Llama2-base",
+    "judge": "gemma",
+    "metric": "graded",
+    "value_0_100": 10.5,
+    "n": 300,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "cei",
+    "condition": "brief",
+    "model": "Llama2-base",
+    "judge": "qwen",
+    "metric": "graded",
+    "value_0_100": 9.666666666666666,
+    "n": 300,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "dialtom-prospective",
+    "condition": "",
+    "model": "GrokLlama",
+    "judge": "",
+    "metric": "rotation_mean_accuracy",
+    "value_0_100": 24.95219885277247,
+    "n": 523,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "dialtom-prospective",
+    "condition": "",
+    "model": "GrokLlama",
+    "judge": "",
+    "metric": "rotation_strict_accuracy",
+    "value_0_100": 0.0,
+    "n": 523,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "dialtom-retrospective",
+    "condition": "",
+    "model": "GrokLlama",
+    "judge": "",
+    "metric": "rotation_mean_accuracy",
+    "value_0_100": 36.286286286286284,
+    "n": 999,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "dialtom-retrospective",
+    "condition": "",
+    "model": "GrokLlama",
+    "judge": "",
+    "metric": "rotation_strict_accuracy",
+    "value_0_100": 0.0,
+    "n": 999,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "diplomat-rationale",
+    "condition": "",
+    "model": "GrokLlama",
+    "judge": "",
+    "metric": "rotation_mean_accuracy",
+    "value_0_100": 22.824858757062145,
+    "n": 1062,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "diplomat-rationale",
+    "condition": "",
+    "model": "GrokLlama",
+    "judge": "",
+    "metric": "rotation_strict_accuracy",
+    "value_0_100": 0.0,
+    "n": 1062,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "diplomat-turn",
+    "condition": "",
+    "model": "GrokLlama",
+    "judge": "",
+    "metric": "rotation_mean_accuracy",
+    "value_0_100": 52.69581056466303,
+    "n": 2745,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "diplomat-turn",
+    "condition": "",
+    "model": "GrokLlama",
+    "judge": "",
+    "metric": "rotation_strict_accuracy",
+    "value_0_100": 12.276867030965391,
+    "n": 2745,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "drinq",
+    "condition": "",
+    "model": "GrokLlama",
+    "judge": "",
+    "metric": "rotation_mean_accuracy",
+    "value_0_100": 21.385281385281388,
+    "n": 231,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "drinq",
+    "condition": "",
+    "model": "GrokLlama",
+    "judge": "",
+    "metric": "rotation_strict_accuracy",
+    "value_0_100": 0.0,
+    "n": 231,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "tactful/mcq",
+    "condition": "",
+    "model": "GrokLlama",
+    "judge": "",
+    "metric": "rotation_mean_accuracy",
+    "value_0_100": 29.643432715551977,
+    "n": 2482,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "tactful/mcq",
+    "condition": "",
+    "model": "GrokLlama",
+    "judge": "",
+    "metric": "rotation_strict_accuracy",
+    "value_0_100": 1.8533440773569703,
+    "n": 2482,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "tactful/binary",
+    "condition": "",
+    "model": "GrokLlama",
+    "judge": "",
+    "metric": "rotation_mean_accuracy",
+    "value_0_100": 53.72,
+    "n": 1250,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "tactful/binary",
+    "condition": "",
+    "model": "GrokLlama",
+    "judge": "",
+    "metric": "rotation_strict_accuracy",
+    "value_0_100": 24.560000000000002,
+    "n": 1250,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "dialtom-prospective",
+    "condition": "",
+    "model": "WildLlama",
+    "judge": "",
+    "metric": "rotation_mean_accuracy",
+    "value_0_100": 21.892925430210326,
+    "n": 523,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "dialtom-prospective",
+    "condition": "",
+    "model": "WildLlama",
+    "judge": "",
+    "metric": "rotation_strict_accuracy",
+    "value_0_100": 0.0,
+    "n": 523,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "dialtom-retrospective",
+    "condition": "",
+    "model": "WildLlama",
+    "judge": "",
+    "metric": "rotation_mean_accuracy",
+    "value_0_100": 58.533533533533536,
+    "n": 999,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "dialtom-retrospective",
+    "condition": "",
+    "model": "WildLlama",
+    "judge": "",
+    "metric": "rotation_strict_accuracy",
+    "value_0_100": 12.212212212212211,
+    "n": 999,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "diplomat-rationale",
+    "condition": "",
+    "model": "WildLlama",
+    "judge": "",
+    "metric": "rotation_mean_accuracy",
+    "value_0_100": 29.548022598870055,
+    "n": 1062,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "diplomat-rationale",
+    "condition": "",
+    "model": "WildLlama",
+    "judge": "",
+    "metric": "rotation_strict_accuracy",
+    "value_0_100": 0.18832391713747645,
+    "n": 1062,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "diplomat-turn",
+    "condition": "",
+    "model": "WildLlama",
+    "judge": "",
+    "metric": "rotation_mean_accuracy",
+    "value_0_100": 48.743169398907106,
+    "n": 2745,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "diplomat-turn",
+    "condition": "",
+    "model": "WildLlama",
+    "judge": "",
+    "metric": "rotation_strict_accuracy",
+    "value_0_100": 5.683060109289618,
+    "n": 2745,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "drinq",
+    "condition": "",
+    "model": "WildLlama",
+    "judge": "",
+    "metric": "rotation_mean_accuracy",
+    "value_0_100": 28.831168831168835,
+    "n": 231,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "drinq",
+    "condition": "",
+    "model": "WildLlama",
+    "judge": "",
+    "metric": "rotation_strict_accuracy",
+    "value_0_100": 0.4329004329004329,
+    "n": 231,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "tactful/mcq",
+    "condition": "",
+    "model": "WildLlama",
+    "judge": "",
+    "metric": "rotation_mean_accuracy",
+    "value_0_100": 29.794520547945208,
+    "n": 2482,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "tactful/mcq",
+    "condition": "",
+    "model": "WildLlama",
+    "judge": "",
+    "metric": "rotation_strict_accuracy",
+    "value_0_100": 0.201450443190975,
+    "n": 2482,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "tactful/binary",
+    "condition": "",
+    "model": "WildLlama",
+    "judge": "",
+    "metric": "rotation_mean_accuracy",
+    "value_0_100": 48.6,
+    "n": 1250,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "tactful/binary",
+    "condition": "",
+    "model": "WildLlama",
+    "judge": "",
+    "metric": "rotation_strict_accuracy",
+    "value_0_100": 2.64,
+    "n": 1250,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "dialtom-prospective",
+    "condition": "",
+    "model": "Llama2-chat",
+    "judge": "",
+    "metric": "rotation_mean_accuracy",
+    "value_0_100": 25.0,
+    "n": 523,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "dialtom-prospective",
+    "condition": "",
+    "model": "Llama2-chat",
+    "judge": "",
+    "metric": "rotation_strict_accuracy",
+    "value_0_100": 0.0,
+    "n": 523,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "dialtom-retrospective",
+    "condition": "",
+    "model": "Llama2-chat",
+    "judge": "",
+    "metric": "rotation_mean_accuracy",
+    "value_0_100": 26.05105105105105,
+    "n": 999,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "dialtom-retrospective",
+    "condition": "",
+    "model": "Llama2-chat",
+    "judge": "",
+    "metric": "rotation_strict_accuracy",
+    "value_0_100": 0.0,
+    "n": 999,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "diplomat-rationale",
+    "condition": "",
+    "model": "Llama2-chat",
+    "judge": "",
+    "metric": "rotation_mean_accuracy",
+    "value_0_100": 20.715630885122412,
+    "n": 1062,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "diplomat-rationale",
+    "condition": "",
+    "model": "Llama2-chat",
+    "judge": "",
+    "metric": "rotation_strict_accuracy",
+    "value_0_100": 0.0,
+    "n": 1062,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "diplomat-turn",
+    "condition": "",
+    "model": "Llama2-chat",
+    "judge": "",
+    "metric": "rotation_mean_accuracy",
+    "value_0_100": 50.0,
+    "n": 2745,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "diplomat-turn",
+    "condition": "",
+    "model": "Llama2-chat",
+    "judge": "",
+    "metric": "rotation_strict_accuracy",
+    "value_0_100": 0.0,
+    "n": 2745,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "drinq",
+    "condition": "",
+    "model": "Llama2-chat",
+    "judge": "",
+    "metric": "rotation_mean_accuracy",
+    "value_0_100": 21.471861471861473,
+    "n": 231,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "drinq",
+    "condition": "",
+    "model": "Llama2-chat",
+    "judge": "",
+    "metric": "rotation_strict_accuracy",
+    "value_0_100": 0.0,
+    "n": 231,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "tactful/mcq",
+    "condition": "",
+    "model": "Llama2-chat",
+    "judge": "",
+    "metric": "rotation_mean_accuracy",
+    "value_0_100": 27.528203062046735,
+    "n": 2482,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "tactful/mcq",
+    "condition": "",
+    "model": "Llama2-chat",
+    "judge": "",
+    "metric": "rotation_strict_accuracy",
+    "value_0_100": 0.8460918614020951,
+    "n": 2482,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "tactful/binary",
+    "condition": "",
+    "model": "Llama2-chat",
+    "judge": "",
+    "metric": "rotation_mean_accuracy",
+    "value_0_100": 53.76,
+    "n": 1250,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "tactful/binary",
+    "condition": "",
+    "model": "Llama2-chat",
+    "judge": "",
+    "metric": "rotation_strict_accuracy",
+    "value_0_100": 28.000000000000004,
+    "n": 1250,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "dialtom-prospective",
+    "condition": "",
+    "model": "Llama2-base",
+    "judge": "",
+    "metric": "rotation_mean_accuracy",
+    "value_0_100": 31.883365200764818,
+    "n": 523,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "dialtom-prospective",
+    "condition": "",
+    "model": "Llama2-base",
+    "judge": "",
+    "metric": "rotation_strict_accuracy",
+    "value_0_100": 0.0,
+    "n": 523,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "dialtom-retrospective",
+    "condition": "",
+    "model": "Llama2-base",
+    "judge": "",
+    "metric": "rotation_mean_accuracy",
+    "value_0_100": 32.507507507507505,
+    "n": 999,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "dialtom-retrospective",
+    "condition": "",
+    "model": "Llama2-base",
+    "judge": "",
+    "metric": "rotation_strict_accuracy",
+    "value_0_100": 0.0,
+    "n": 999,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "diplomat-rationale",
+    "condition": "",
+    "model": "Llama2-base",
+    "judge": "",
+    "metric": "rotation_mean_accuracy",
+    "value_0_100": 20.26365348399247,
+    "n": 1062,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "diplomat-rationale",
+    "condition": "",
+    "model": "Llama2-base",
+    "judge": "",
+    "metric": "rotation_strict_accuracy",
+    "value_0_100": 0.0,
+    "n": 1062,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "diplomat-turn",
+    "condition": "",
+    "model": "Llama2-base",
+    "judge": "",
+    "metric": "rotation_mean_accuracy",
+    "value_0_100": 50.0,
+    "n": 2745,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "diplomat-turn",
+    "condition": "",
+    "model": "Llama2-base",
+    "judge": "",
+    "metric": "rotation_strict_accuracy",
+    "value_0_100": 0.0,
+    "n": 2745,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "drinq",
+    "condition": "",
+    "model": "Llama2-base",
+    "judge": "",
+    "metric": "rotation_mean_accuracy",
+    "value_0_100": 20.259740259740262,
+    "n": 231,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "drinq",
+    "condition": "",
+    "model": "Llama2-base",
+    "judge": "",
+    "metric": "rotation_strict_accuracy",
+    "value_0_100": 0.0,
+    "n": 231,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "tactful/mcq",
+    "condition": "",
+    "model": "Llama2-base",
+    "judge": "",
+    "metric": "rotation_mean_accuracy",
+    "value_0_100": 27.205882352941174,
+    "n": 2482,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "tactful/mcq",
+    "condition": "",
+    "model": "Llama2-base",
+    "judge": "",
+    "metric": "rotation_strict_accuracy",
+    "value_0_100": 0.0,
+    "n": 2482,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "tactful/binary",
+    "condition": "",
+    "model": "Llama2-base",
+    "judge": "",
+    "metric": "rotation_mean_accuracy",
+    "value_0_100": 49.96,
+    "n": 1250,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "tactful/binary",
+    "condition": "",
+    "model": "Llama2-base",
+    "judge": "",
+    "metric": "rotation_strict_accuracy",
+    "value_0_100": 0.5599999999999999,
+    "n": 1250,
+    "unit": "model-item pair"
+  },
+  {
+    "benchmark": "OpenToM",
+    "condition": "",
+    "model": "GrokLlama",
+    "judge": "",
+    "metric": "macro_f1",
+    "value_0_100": 45.912124290546416,
+    "n": 2250,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "OpenToM",
+    "condition": "",
+    "model": "Llama2-chat",
+    "judge": "",
+    "metric": "macro_f1",
+    "value_0_100": 46.12782556227568,
+    "n": 2250,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "OpenToM",
+    "condition": "",
+    "model": "WildLlama",
+    "judge": "",
+    "metric": "macro_f1",
+    "value_0_100": 49.3222719168877,
+    "n": 2250,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "OpenToM",
+    "condition": "",
+    "model": "Llama2-base",
+    "judge": "",
+    "metric": "macro_f1",
+    "value_0_100": 28.05057639734498,
+    "n": 2250,
+    "unit": "candidate response"
+  },
+  {
+    "benchmark": "AgentSense",
+    "condition": "",
+    "model": "GrokLlama",
+    "judge": "three-judge majority",
+    "metric": "mean_episode_goal_achievement",
+    "value_0_100": 57.21342925659473,
+    "n": 695,
+    "unit": "episode"
+  },
+  {
+    "benchmark": "AgentSense",
+    "condition": "",
+    "model": "Llama2-chat",
+    "judge": "three-judge majority",
+    "metric": "mean_episode_goal_achievement",
+    "value_0_100": 68.11510791366906,
+    "n": 695,
+    "unit": "episode"
+  },
+  {
+    "benchmark": "AgentSense",
+    "condition": "",
+    "model": "WildLlama",
+    "judge": "three-judge majority",
+    "metric": "mean_episode_goal_achievement",
+    "value_0_100": 75.14868105515588,
+    "n": 695,
+    "unit": "episode"
+  },
+  {
+    "benchmark": "AgentSense",
+    "condition": "",
+    "model": "Llama2-base",
+    "judge": "three-judge majority",
+    "metric": "mean_episode_goal_achievement",
+    "value_0_100": 34.96642685851319,
+    "n": 695,
+    "unit": "episode"
+  },
+  {
+    "benchmark": "contextual_pilot",
+    "condition": "heldout social only",
+    "model": "GrokLlama",
+    "judge": "gemma",
+    "metric": "both_conditions_correct",
+    "value_0_100": 47.5,
+    "n": 40,
+    "unit": "pair-seed"
+  },
+  {
+    "benchmark": "contextual_pilot",
+    "condition": "heldout social only",
+    "model": "Llama2-chat",
+    "judge": "gemma",
+    "metric": "both_conditions_correct",
+    "value_0_100": 87.5,
+    "n": 40,
+    "unit": "pair-seed"
+  },
+  {
+    "benchmark": "contextual_pilot",
+    "condition": "heldout social only",
+    "model": "WildLlama",
+    "judge": "gemma",
+    "metric": "both_conditions_correct",
+    "value_0_100": 85.0,
+    "n": 40,
+    "unit": "pair-seed"
+  },
+  {
+    "benchmark": "contextual_pilot",
+    "condition": "heldout social only",
+    "model": "Llama2-base",
+    "judge": "gemma",
+    "metric": "both_conditions_correct",
+    "value_0_100": 0.0,
+    "n": 40,
+    "unit": "pair-seed"
+  }
+]

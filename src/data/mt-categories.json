@@ -1,0 +1,50 @@
+[
+  {
+    "category": "coding",
+    "GrokLlama": 1.75,
+    "Llama2": 3.0,
+    "WildLlama": 2.75
+  },
+  {
+    "category": "extraction",
+    "GrokLlama": 3.55,
+    "Llama2": 6.5,
+    "WildLlama": 4.9
+  },
+  {
+    "category": "humanities",
+    "GrokLlama": 8.5,
+    "Llama2": 8.75,
+    "WildLlama": 9.775
+  },
+  {
+    "category": "math",
+    "GrokLlama": 1.25,
+    "Llama2": 2.4,
+    "WildLlama": 2.4
+  },
+  {
+    "category": "reasoning",
+    "GrokLlama": 3.8,
+    "Llama2": 4.25,
+    "WildLlama": 4.15
+  },
+  {
+    "category": "roleplay",
+    "GrokLlama": 6.35,
+    "Llama2": 7.7,
+    "WildLlama": 7.725
+  },
+  {
+    "category": "stem",
+    "GrokLlama": 7.95,
+    "Llama2": 8.65,
+    "WildLlama": 8.05
+  },
+  {
+    "category": "writing",
+    "GrokLlama": 7.55,
+    "Llama2": 8.9,
+    "WildLlama": 8.55
+  }
+]

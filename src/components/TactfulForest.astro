@@ -1,0 +1,40 @@
+---
+const { title, rows, criterion } = Astro.props;
+const min = -10;
+const max = 25;
+const x = value => (value * 100 - min) / (max - min) * 100;
+const labels = {llama2_chat: 'Chat', wildllama: 'Wild', llama2_base: 'Base'};
+const fullLabels = {llama2_chat: 'Llama 2 Chat', wildllama: 'WildLlama', llama2_base: 'Llama 2 Base'};
+const rowsOrdered = ['llama2_chat', 'wildllama', 'llama2_base'].flatMap(control => ['gemma', 'qwen'].map(judge => {
+  const row = rows.find(r => r.control === control && r.judge === judge && r.criterion === criterion);
+  if (!row) throw new Error(`Missing comparison: ${criterion}/${control}/${judge}`);
+  return row;
+}));
+const fmt = n => n.toLocaleString('en-US', {minimumFractionDigits:1,maximumFractionDigits:1});
+const signed = value => `${value < 0 ? '−' : value > 0 ? '+' : ''}${fmt(Math.abs(value * 100))}`;
+const ticks = [{value:-10,position:0,label:'−10'},{value:0,position:100/3.5,label:'0'},{value:10,position:200/3.5,label:'+10'},{value:25,position:100,label:'+25'}];
+---
+<div class="forest-card">
+  <h4>{title}</h4>
+  <p class="forest-intro">Difference between GrokLlama and the specified model</p>
+  <div class="forest-scroll" role="region" tabindex="0" aria-label={`Chart ${title}: scroll if necessary`}>
+    <div class="forest-chart">
+      <div class="forest-body">
+        <div class="forest-labels" aria-hidden="true">{rowsOrdered.map(row => <div>{labels[row.control]}·{row.judge === 'gemma' ? 'G' : 'Q'}</div>)}</div>
+        <div class="forest-plot" aria-hidden="true">
+          <svg viewBox="0 0 350 300" preserveAspectRatio="none" focusable="false">
+            {ticks.map(tick => <line class:list={['forest-gridline', {'forest-zero':tick.value===0}]} x1={tick.position*3.5} x2={tick.position*3.5} y1="0" y2="300" vector-effect="non-scaling-stroke" />)}
+            {rowsOrdered.map((row,index) => <line class="forest-interval" x1={x(row.ci_low)*3.5} x2={x(row.ci_high)*3.5} y1={25+50*index} y2={25+50*index} vector-effect="non-scaling-stroke" />)}
+          </svg>
+          {rowsOrdered.map((row,index) => <span class:list={['forest-marker', `forest-marker-${row.control}`, {'forest-marker-square':row.judge==='qwen'}]} style={`left:${x(row.difference)}%;top:${(index+.5)/6*100}%`}></span>)}
+        </div>
+      </div>
+      <div class="forest-axis" aria-hidden="true"><div></div><div class="forest-ticks">{ticks.map((tick,index) => <span class:list={[{'forest-tick-start':index===0,'forest-tick-end':index===ticks.length-1}]} style={`left:${tick.position}%`}>{tick.label}</span>)}</div></div>
+    </div>
+  </div>
+  <p class="forest-axis-label">Score difference (points)</p>
+  <p class="forest-legend">G: Gemma, round dot · Q: Qwen, square dot. The color identifies the comparison model; the segment shows the 95% confidence interval.</p>
+  <ul class="forest-sr-only" aria-label={`Chart data: ${title}`}>
+    {rowsOrdered.map(row => <li>{fullLabels[row.control]} · {row.judge === 'gemma' ? 'Gemma' : 'Qwen'}: difference {signed(row.difference)} points; 95% confidence interval from {signed(row.ci_low)} to {signed(row.ci_high)}.</li>)}
+  </ul>
+</div>

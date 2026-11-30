@@ -1,0 +1,5 @@
+---
+import Base from '../../layouts/Base.astro';
+const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
+---
+<Base title="Articoli"><section class="shell blog-hero"><div class="breadcrumb"><a href={base}>HOME</a><span>/</span><span>ARTICOLI</span></div><span class="kicker">APPUNTI DI RICERCA</span><h1>Idee da leggere<br/><em>con calma.</em></h1><p>Note su esperimenti, metodi e piccole domande che aiutano a capire meglio i modelli linguistici.</p></section><section class="shell blog-list"><div class="list-heading"><span>TUTTI GLI ARTICOLI</span><span>01 ARTICOLO</span></div><a href={`${base}blog/sarcasmo-e-metriche/`} class="article-row"><span class="article-index">01 / METODI</span><div><h2>Un buon punteggio significa davvero aver capito il sarcasmo?</h2><p>Una metrica, una classe quasi sempre scelta e una lezione su come leggere i risultati.</p><small>VALUTAZIONE · SARCASTIC LANGUAGE</small></div><span class="round-arrow">↗</span></a></section></Base>

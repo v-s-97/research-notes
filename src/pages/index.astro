@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
+---
+<Base lang="en" title="Research Notes" description="Research on language models, reasoning, behavior and AI alignment.">
+  <section class="projects shell" aria-labelledby="projects-title">
+    <h1 id="projects-title">Research Notes</h1>
+    <p class="projects-intro">Language models, reasoning, behavior and AI alignment.</p>
+    <h2 class="research-title">Selected Works</h2>
+    <ul class="project-list" aria-label="Research">
+      <li>
+        <a class="project-entry" href={`${base}progetti/grokllama/`}>
+          <div>
+            <p class="project-area">Language Models &amp; Society · 2026</p>
+            <h3>What Do Language Models Learn from Social Conversations?</h3>
+            <p class="project-description">A study of behavior, safety and intent understanding in language models.</p>
+            <p class="project-authors">Luca Moresca and Valerio Santini</p>
+            <span class="project-action">Read the study <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+      </li>
+    </ul>
+  </section>
+</Base>
+<style>
+  .projects { min-height: 65vh; padding-block: clamp(4rem, 10vw, 9rem); }
+  .projects h1 { font-size: clamp(3.25rem, 8vw, 7rem); margin-bottom: 1.2rem; }
+  .projects-intro { font-size: 1.125rem; line-height: 1.65; max-width: 60ch; }
+  .research-title { font-size: 1.125rem; margin-top: clamp(3rem, 7vw, 6rem); margin-bottom: 1.5rem; }
+  .project-list { list-style: none; padding: 0; margin: 0; max-width: 60rem; }
+  .project-entry { display: block; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: clamp(1.5rem, 4vw, 2.75rem) 0; }
+  .project-area { font-size: 1rem; margin-bottom: 1rem; }
+  .project-entry h3 { font-size: clamp(1.75rem, 3.4vw, 3.25rem); line-height: 1.12; max-width: 25ch; }
+  .project-description { font-size: 1.125rem; line-height: 1.65; max-width: 60ch; margin-top: 1.2rem; }
+  .project-authors { font-size: 1rem; margin-top: 1rem; }
+  .project-action { display: inline-block; font-size: 1rem; margin-top: 1.6rem; text-decoration: underline; text-underline-offset: .25em; }
+  .project-entry:hover .project-action { text-decoration-thickness: 2px; }
+  .project-entry:focus-visible { outline: 3px solid var(--ink); outline-offset: .35rem; }
+</style>

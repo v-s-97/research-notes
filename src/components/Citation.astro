@@ -1,0 +1,8 @@
+---
+const { numbers } = Astro.props;
+---
+<span class="citation">[{numbers.map((number, index) => <>{index > 0 && ', '}<a href={`#ref-${number}`} aria-label={`Reference ${number}`}>{number}</a></>)}]</span>
+<style>
+  .citation { font-size: inherit; vertical-align: baseline; white-space: nowrap; font-weight: inherit; }
+  .citation a { text-decoration: underline; text-underline-offset: .15em; }
+</style>

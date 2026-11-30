@@ -1,0 +1,38 @@
+---
+import references from '../data/references.json';
+---
+<section class="research-chapter shell bibliography" aria-label="References">
+  <div class="research-chapter-aside"><span>References</span></div>
+  <div class="research-chapter-content">
+    
+    <details class="bibliography-box" id="bibliography-panel">
+      <summary>View the 28 references</summary>
+      <ol class="bibliography-list">
+        {references.map((reference, index) => <li id={`ref-${index + 1}`}><span class="ref-number">[{index + 1}]</span> <span>{reference.text} <a href={reference.url}>{reference.url}</a></span></li>)}
+      </ol>
+    </details>
+  </div>
+</section>
+<script>
+  const panel = document.getElementById('bibliography-panel');
+  document.addEventListener('click', event => {
+    if (event.target instanceof Element && event.target.closest('a[href^="#ref-"]') && panel instanceof HTMLDetailsElement) panel.open = true;
+  });
+  function revealReference() {
+    if (!/^#ref-\d+$/.test(location.hash)) return;
+    const target = document.getElementById(location.hash.slice(1));
+    if (target && panel instanceof HTMLDetailsElement && !panel.open) {
+      panel.open = true;
+      requestAnimationFrame(() => target.scrollIntoView());
+    }
+  }
+  window.addEventListener('hashchange', revealReference);
+  revealReference();
+</script>
+<style>
+  .bibliography-box { background: var(--palette-rose, #efd7ce); padding: clamp(1.25rem, 3vw, 2rem); font-size: 1.125rem; line-height: 1.65; }
+  .bibliography-box summary { cursor: pointer; font-weight: 600; }
+  .bibliography-list { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1.25rem; }
+  .bibliography-list li { display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: .5rem; scroll-margin-top: 5rem; overflow-wrap: anywhere; }
+  .bibliography-list a { text-decoration: underline; text-underline-offset: .15em; }
+</style>
